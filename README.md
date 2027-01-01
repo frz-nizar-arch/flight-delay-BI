@@ -4,7 +4,7 @@
 
 Proyek riset ini menggunakan data historis penerbangan untuk memprediksi keterlambatan dan pembatalan, menjelaskan faktor yang berkaitan dengan prediksi, serta menyajikan hasilnya melalui dashboard Business Intelligence (BI). Sistem yang direncanakan mendukung analisis kinerja maskapai, bandara, dan rute penerbangan.
 
-README ini merangkum [rencana penelitian](flight_disruption_research_plan.md). Implementasi saat ini telah menyelesaikan pemahaman dataset serta preprocessing dan feature engineering untuk eksperimen klasifikasi keterlambatan (E1). Pelatihan model dan dashboard masih menjadi tahap berikutnya.
+README ini merangkum [rencana penelitian](flight_disruption_research_plan.md). Studi baseline E1 telah mencakup pemahaman dataset, preprocessing/FE, Majority Baseline, training Logistic Regression, pemilihan threshold, pemeriksaan kalibrasi, evaluasi test, dan interpretasi fitur. Hasil gabungan tersedia pada [laporan eksperimen E1](classification/classification-model-train-report.MD). Model pembanding lanjutan, eksperimen E2–E4, dan dashboard masih menjadi pengembangan berikutnya.
 
 ## Tujuan penelitian
 
@@ -79,9 +79,19 @@ Skrip `classification/e1-data-preparation.py` menggabungkan cleaning, feature en
 | Validation | 2022 | 669.412 |
 | Test | Januari–Agustus 2023 | 455.675 |
 
-Hasil pemrosesan saat ini menghasilkan **790 fitur** dalam matriks sparse. CSV setelah cleaning/FE disimpan untuk inspeksi, sedangkan matriks hasil seluruh preprocessing siap digunakan untuk pelatihan. Belum ada hasil akurasi model yang dilaporkan.
+Hasil pemrosesan menghasilkan **790 fitur** dalam matriks sparse, dengan label disimpan terpisah. CSV prepared memuat hasil cleaning/FE untuk inspeksi. Penjelasan perubahan setiap kolom tersedia di [dataset-evolution](dataset-evolution/README.md).
+
+LR dilatih pada train, lalu threshold **0,16221063848697995** dipilih berdasarkan F1 validation dan dikunci sebelum evaluasi test. Pada test, accuracy **61,0101%**, precision **32,2499%**, recall **64,4138%**, dan F1 **0,429807**. Model mendeteksi **66.962 dari 103.956** keterlambatan, dengan **140.673 peringatan keliru**. Probabilitas cenderung meremehkan risiko pada validation; pemeriksaan kalibrasi belum memasang kalibrator.
+
+Lihat [laporan eksperimen E1](classification/classification-model-train-report.MD) untuk perbandingan dengan MB dan LR threshold 0,5, hasil test, interpretasi fitur, serta keterbatasan. [Catatan belajar](LEARNING-NOTES.MD) menjelaskan threshold, koefisien, dan intercept.
 
 Lihat [laporan preprocessing E1](classification/outputs/e1-data-preparation-report.md) untuk pemilihan kolom, parameter transformasi, validasi hasil, serta head dan tail setiap subset.
+
+## Presentasi kelas
+
+Buka [presentasi HTML interaktif](presentation/index.html) langsung di browser; seluruh grafik, data, dan font tersedia lokal untuk penggunaan offline. Delapan section mencakup intro, EDA raw, evolusi dataset, MB, LR default, threshold/kalibrasi, evaluasi test, serta interpretasi dan kesimpulan. Presenter: Linda Sofiana dan M. Nizar Farizi.
+
+[Catatan presenter](PRESENTER-NOTES.md) disimpan terpisah dari slide. Petunjuk navigasi, fullscreen, cetak, dan pemindahan folder tersedia pada [README presentasi](presentation/README.md). Interaksi memakai snapshot hasil penelitian; tidak menjalankan model atau memilih ulang threshold dari test.
 
 ## Menjalankan proyek
 

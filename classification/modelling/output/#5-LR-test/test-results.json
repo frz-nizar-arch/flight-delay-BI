@@ -1,0 +1,300 @@
+{
+  "created_utc": "2027-01-01T06:25:40.909356+00:00",
+  "model": "LogisticRegression",
+  "evaluation_split": "test",
+  "test_used": true,
+  "model_refitted": false,
+  "preprocessing_refitted": false,
+  "calibrator_fitted": false,
+  "threshold_retuned": false,
+  "selected_threshold": 0.16221063848697995,
+  "threshold_policy": {
+    "model": "LogisticRegression",
+    "selection_split": "validation",
+    "criterion": "maximum_f1_class_1",
+    "tie_break": "highest_threshold",
+    "candidate_scope": "all_unique_validation_probabilities",
+    "threshold": 0.16221063848697995,
+    "decision_rule": "probability_class_1 >= threshold",
+    "positive_class": 1,
+    "target": "DELAYED_15",
+    "test_used": false,
+    "model_refitted": false,
+    "preprocessing_refitted": false,
+    "inputs": {
+      "predictions": {
+        "name": "logistic-regression-validation-predictions.npz",
+        "sha256": "34a73c979b01d0962d280b091ad9d13aea4710d487f9a32c973c4cb2205598d4"
+      },
+      "training_metadata": {
+        "name": "logistic-regression-results.json",
+        "sha256": "8ba258034e5b33b19caf26d3131c3f5923569eb23869058a4d68ddb2af3a7721"
+      }
+    }
+  },
+  "probability_computation": "binary logistic sigmoid(X @ saved_coef + saved_intercept)",
+  "majority_class_from_train": 0,
+  "feature_count": 790,
+  "test_period": "2023-01-01 s.d. 2023-08-31",
+  "rows_test": 455675,
+  "label_0_test": 351719,
+  "label_1_test": 103956,
+  "delay_rate_test": 0.22813628134086794,
+  "methods_test": {
+    "majority_baseline": {
+      "threshold": null,
+      "metrics": {
+        "accuracy": 0.7718637186591321,
+        "precision_class_1": 0.0,
+        "recall_class_1": 0.0,
+        "f1_class_1": 0.0,
+        "roc_auc": null,
+        "pr_auc_trapezoid": null,
+        "average_precision": null
+      },
+      "metric_status": {
+        "precision_defined": false,
+        "recall_defined": true
+      },
+      "confusion_matrix": [
+        [
+          351719,
+          0
+        ],
+        [
+          103956,
+          0
+        ]
+      ],
+      "alerts": 0,
+      "alert_rate": 0.0
+    },
+    "lr_threshold_0_5": {
+      "threshold": 0.5,
+      "metrics": {
+        "accuracy": 0.7718812750315466,
+        "precision_class_1": 0.5769230769230769,
+        "recall_class_1": 0.00028858363153641927,
+        "f1_class_1": 0.0005768787016383355,
+        "roc_auc": 0.6636784142957844,
+        "pr_auc_trapezoid": 0.3593849638350794,
+        "average_precision": 0.3593995944015426
+      },
+      "metric_status": {
+        "precision_defined": true,
+        "recall_defined": true
+      },
+      "confusion_matrix": [
+        [
+          351697,
+          22
+        ],
+        [
+          103926,
+          30
+        ]
+      ],
+      "alerts": 52,
+      "alert_rate": 0.00011411642069457399
+    },
+    "lr_selected_threshold": {
+      "threshold": 0.16221063848697995,
+      "metrics": {
+        "accuracy": 0.6101014977780216,
+        "precision_class_1": 0.3224986153586823,
+        "recall_class_1": 0.6441379044980569,
+        "f1_class_1": 0.42980702266753534,
+        "roc_auc": 0.6636784142957844,
+        "pr_auc_trapezoid": 0.3593849638350794,
+        "average_precision": 0.3593995944015426
+      },
+      "metric_status": {
+        "precision_defined": true,
+        "recall_defined": true
+      },
+      "confusion_matrix": [
+        [
+          211046,
+          140673
+        ],
+        [
+          36994,
+          66962
+        ]
+      ],
+      "alerts": 207635,
+      "alert_rate": 0.4556646732868821
+    }
+  },
+  "methods_validation": {
+    "majority_baseline": {
+      "threshold": null,
+      "metrics": {
+        "accuracy": 0.7868532383644153,
+        "precision_class_1": 0.0,
+        "recall_class_1": 0.0,
+        "f1_class_1": 0.0,
+        "roc_auc": null,
+        "pr_auc_trapezoid": null,
+        "average_precision": null
+      },
+      "metric_status": {
+        "precision_defined": false,
+        "recall_defined": true
+      },
+      "confusion_matrix": [
+        [
+          526729,
+          0
+        ],
+        [
+          142683,
+          0
+        ]
+      ],
+      "alerts": 0,
+      "alert_rate": 0.0
+    },
+    "lr_threshold_0_5": {
+      "threshold": 0.5,
+      "metrics": {
+        "accuracy": 0.7868472629710851,
+        "precision_class_1": 0.46296296296296297,
+        "recall_class_1": 0.0001752135853605545,
+        "f1_class_1": 0.0003502945977567134,
+        "roc_auc": 0.6616883348670516,
+        "pr_auc_trapezoid": 0.3420422194011447,
+        "average_precision": 0.34205353224732593
+      },
+      "metric_status": {
+        "precision_defined": true,
+        "recall_defined": true
+      },
+      "confusion_matrix": [
+        [
+          526700,
+          29
+        ],
+        [
+          142658,
+          25
+        ]
+      ],
+      "alerts": 54,
+      "alert_rate": 8.066780995859052e-05
+    },
+    "lr_selected_threshold": {
+      "threshold": 0.16221063848697995,
+      "metrics": {
+        "accuracy": 0.6208463547112989,
+        "precision_class_1": 0.3063577973018656,
+        "recall_class_1": 0.6160930173881962,
+        "f1_class_1": 0.4092248534758462,
+        "roc_auc": 0.6616883348670516,
+        "pr_auc_trapezoid": 0.3420422194011447,
+        "average_precision": 0.34205353224732593
+      },
+      "metric_status": {
+        "precision_defined": true,
+        "recall_defined": true
+      },
+      "confusion_matrix": [
+        [
+          327696,
+          199033
+        ],
+        [
+          54777,
+          87906
+        ]
+      ],
+      "alerts": 286939,
+      "alert_rate": 0.4286433466982964
+    }
+  },
+  "ranking_metrics_test": {
+    "roc_auc": 0.6636784142957844,
+    "average_precision": 0.3593995944015426,
+    "pr_auc_trapezoid": 0.3593849638350794
+  },
+  "probability_metrics_test": {
+    "brier_score": 0.17021133474015238,
+    "log_loss": 0.5216229249173598
+  },
+  "model_validation_max_absolute_error": 0.0,
+  "model_load_warnings": [
+    "InconsistentVersionWarning: Trying to unpickle estimator LogisticRegression from version 1.8.0 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ],
+  "inputs": {
+    "feature_contract": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\outputs\\feature_contract.json",
+      "size_bytes": 24171,
+      "mtime_ns": 1793596452949587800,
+      "sha256": "197c7ee9c2316bd973fe8986c124d1fc93e096a7292de06b4fa1853ce82ef964"
+    },
+    "model": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\modelling\\output\\#2-LR-train\\logistic-regression-model.joblib",
+      "size_bytes": 6691,
+      "mtime_ns": 1794047574381690000,
+      "sha256": "4354662d56d2b13c37260030705f4412791702b5103a8d81eab47d8d9c9813e4"
+    },
+    "training_metadata": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\modelling\\output\\#2-LR-train\\logistic-regression-results.json",
+      "size_bytes": 3531,
+      "mtime_ns": 1794047575830723100,
+      "sha256": "8ba258034e5b33b19caf26d3131c3f5923569eb23869058a4d68ddb2af3a7721"
+    },
+    "validation_predictions": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\modelling\\output\\#2-LR-train\\logistic-regression-validation-predictions.npz",
+      "size_bytes": 6149692,
+      "mtime_ns": 1794047574965689400,
+      "sha256": "34a73c979b01d0962d280b091ad9d13aea4710d487f9a32c973c4cb2205598d4"
+    },
+    "threshold_policy": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\modelling\\output\\#3-LR-threshold\\selected-threshold.json",
+      "size_bytes": 812,
+      "mtime_ns": 1798776565767990600,
+      "sha256": "f36ac38626fec400d5e426ade59b985818355982d25ada20e153aec9cffb5c91"
+    },
+    "X_validation": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\datasets\\model-ready\\X_validation.npz",
+      "size_bytes": 12106487,
+      "mtime_ns": 1793596443093445200,
+      "sha256": "9cfbf3af8f841724dd7cb3b49b5314e5c5501d5bceada3efb719588e0f4dea39"
+    },
+    "y_validation": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\datasets\\model-ready\\y_validation.npy",
+      "size_bytes": 669540,
+      "mtime_ns": 1793596443094452300,
+      "sha256": "e2217fb8c387d4ec5ad02a7ad344ad4043bb4afc7744f880fd052e45a97f071a"
+    },
+    "X_test": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\datasets\\model-ready\\X_test.npz",
+      "size_bytes": 8201453,
+      "mtime_ns": 1793596452720404600,
+      "sha256": "410a2238ffad9e75856312f70269d7267fdfb52645d6cdad0d6b57cac1f87651"
+    },
+    "y_test": {
+      "path": "D:\\Coding\\#bigdata\\flight-delay-BI\\classification\\datasets\\model-ready\\y_test.npy",
+      "size_bytes": 455803,
+      "mtime_ns": 1793596452721401500,
+      "sha256": "58dd08cd73824334797ed68f9c1a8c8a207f040a6ed10a126c75fde2aba2fb69"
+    }
+  },
+  "training_versions": {
+    "python": "3.11.9",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "matplotlib": "3.10.8",
+    "joblib": "1.5.3"
+  },
+  "versions": {
+    "python": "3.10.11",
+    "numpy": "2.2.6",
+    "scipy": "1.15.3",
+    "scikit-learn": "1.7.2",
+    "matplotlib": "3.10.7",
+    "joblib": "1.5.2"
+  }
+}

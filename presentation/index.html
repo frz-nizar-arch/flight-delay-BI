@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142e46">
+  <meta name="description" content="Presentasi interaktif eksperimen klasifikasi departure delay minimal 15 menit menggunakan Logistic Regression.">
+  <title>Delay ≥15 menit — Linda Sofiana & M. Nizar Farizi</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <svg class="svg-definitions" aria-hidden="true"><defs>
+    <symbol id="icon-plane" viewBox="0 0 32 32"><path d="m28 4-7 24-5-10-10-5L28 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m16 18 12-14" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+    <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="icon-expand" viewBox="0 0 24 24"><path d="M9 4H4v5m11-5h5v5M4 15v5h5m11-5v5h-5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 6v6l4 2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></symbol>
+    <symbol id="icon-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  </defs></svg>
+  <a class="skip-link" href="#main">Langsung ke presentasi</a>
+  <header class="topbar">
+    <a class="brand" href="#intro" aria-label="Kembali ke intro"><svg aria-hidden="true"><use href="#icon-plane"/></svg><span>FLIGHT DELAY<span class="brand-divider">/</span><span class="brand-study">STUDI E1</span></span></a>
+    <div class="topbar-right">
+      <a class="report-link" href="../classification/classification-model-train-report.MD" target="_blank" rel="noopener">Laporan penelitian <span aria-hidden="true">↗</span></a>
+      <details class="shortcuts"><summary aria-label="Bantuan navigasi">?</summary><div><strong>Navigasi presentasi</strong><p><kbd>←</kbd> <kbd>→</kbd> Section sebelumnya / berikutnya</p><p><kbd>1</kbd>–<kbd>8</kbd> Lompat ke section</p><p><kbd>F</kbd> Layar penuh</p><p>Grafik dan tab dapat diklik. Catatan narasi ada di <a href="../PRESENTER-NOTES.md" target="_blank">PRESENTER-NOTES.md</a>.</p></div></details>
+      <button class="icon-button" id="print-button" aria-label="Cetak presentasi"><svg aria-hidden="true"><use href="#icon-print"/></svg></button>
+      <button class="icon-button" id="fullscreen-button" aria-label="Masuk layar penuh"><svg aria-hidden="true"><use href="#icon-expand"/></svg></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <noscript><p class="no-js">Aktifkan JavaScript untuk menggunakan navigasi dan grafik interaktif. Seluruh data tersedia secara lokal.</p></noscript>
+    <section class="slide intro-slide" id="intro" aria-labelledby="intro-title" data-title="Intro">
+      <div class="intro-copy">
+        <h1 id="intro-title">Memprediksi<br>keterlambatan<br><em>≥15 menit.</em></h1>
+        <p class="intro-subtitle">Logistic Regression. <br>Evaluasi berdasarkan waktu.</p>
+        <div class="presenters"><div><strong>Linda Sofiana</strong><span>25.51.1762</span></div><div><strong>M. Nizar Farizi</strong><span>25.51.1805</span></div></div>
+        <p class="intro-foot">Departure delay classification · Sampel 2019–2023</p>
+      </div>
+      <div class="intro-visual">
+        <div class="departure-head"><span><svg aria-hidden="true"><use href="#icon-clock"/></svg> Jadwal keberangkatan</span><strong>10.00</strong></div>
+        <div id="departure-chart" class="departure-chart" aria-label="Simulasi label berdasarkan menit keterlambatan"></div>
+        <div class="departure-result"><div><span>Keberangkatan aktual</span><strong id="departure-time">10.20</strong></div><div class="class-result" id="intro-class"><span>KELAS</span><strong>1</strong></div></div>
+        <label class="slider-label" for="delay-slider"><span>Geser waktu keberangkatan</span><output id="delay-value" for="delay-slider">+20 menit</output></label>
+        <input id="delay-slider" type="range" min="-10" max="40" step="1" value="20" aria-describedby="intro-rule">
+        <div class="range-ends"><span>09.50 · lebih awal</span><span>10.40 · +40 menit</span></div>
+        <p class="visual-note" id="intro-rule">Contoh ilustratif · Kelas 0: &lt;15 menit · Kelas 1: ≥15 menit</p>
+      </div>
+    </section>
+
+    <section class="slide" id="raw" aria-labelledby="raw-title" data-title="Dataset raw" hidden>
+      <div class="slide-heading"><h2 id="raw-title">Kenali data.<br>Baru bicara model.</h2><p>Sampel Kaggle, 614 MB.<br>1 Januari 2019–31 Agustus 2023.</p></div>
+      <div class="tabs" role="tablist" aria-label="Eksplorasi dataset raw"><button role="tab" id="raw-overview-tab" aria-controls="raw-overview" aria-selected="true" data-tab="raw-overview">Cakupan</button><button role="tab" id="raw-quality-tab" aria-controls="raw-quality" aria-selected="false" tabindex="-1" data-tab="raw-quality">Kualitas data</button><button role="tab" id="raw-target-tab" aria-controls="raw-target" aria-selected="false" tabindex="-1" data-tab="raw-target">Distribusi target</button></div>
+      <div class="tab-panel" role="tabpanel" id="raw-overview" aria-labelledby="raw-overview-tab">
+        <div class="figure-layout"><figure class="chart-block"><figcaption>Jumlah penerbangan dalam sampel per tahun</figcaption><div id="year-chart" class="chart"></div><span class="visual-note">2023 hanya Januari–Agustus. Volume ini bukan seluruh operasi penerbangan.</span></figure><div class="data-rail"><div class="raw-total"><strong>3 juta</strong><span>baris penerbangan / 32 kolom</span></div><dl class="fact-list"><div><dt>Maskapai</dt><dd>18</dd></div><div><dt>Bandara asal / tujuan</dt><dd>380 / 380</dd></div><div><dt>Rute berarah</dt><dd>7.785</dd></div><div><dt>Dibatalkan</dt><dd>2,64%</dd></div><div><dt>Dialihkan</dt><dd>0,24%</dd></div></dl></div></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="raw-quality" aria-labelledby="raw-quality-tab" hidden>
+        <div class="figure-layout"><figure class="chart-block"><figcaption>Missing value pada dataset raw</figcaption><div id="missing-chart" class="chart"></div></figure><div class="data-rail"><h3>Kosong <br>≠ rusak.</h3><p>Kode pembatalan memang kosong jika penerbangan tidak dibatalkan.</p><dl class="fact-list"><div><dt>Tanggal invalid</dt><dd>0</dd></div><div><dt>Kandidat duplikat (hash)</dt><dd>0</dd></div><div><dt>Durasi terjadwal kosong</dt><dd>14</dd></div></dl><p class="visual-note">Missing pada hasil aktual perlu dibaca bersama status cancelled/diverted.</p></div></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="raw-target" aria-labelledby="raw-target-tab" hidden>
+        <div class="figure-layout"><figure class="chart-block"><figcaption>Target dalam populasi E1 non-cancelled</figcaption><div id="target-chart" class="chart"></div></figure><div class="data-rail"><h3>Kelas delay <br>lebih sedikit.</h3><dl class="fact-list"><div><dt>Kelas 1 · delay ≥15 menit</dt><dd>531.033</dd></div><div><dt>Kelas 0 · delay &lt;15 menit</dt><dd>2.389.827</dd></div><div><dt>Total eligible E1</dt><dd>2.920.860</dd></div></dl><p class="takeaway">Accuracy tinggi belum tentu berarti delay berhasil dideteksi.</p></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="evolution" aria-labelledby="evolution-title" data-title="Dataset evolution" hidden>
+      <div class="slide-heading"><h2 id="evolution-title">Dari catatan penerbangan<br>ke angka yang bisa dipelajari.</h2><p>Cleaning → feature engineering → transformasi.<br>Label dipisahkan dari fitur.</p></div>
+      <div class="tabs" role="tablist" aria-label="Perubahan dataset"><button role="tab" id="evo-features-tab" aria-controls="evo-features" aria-selected="true" data-tab="evo-features">Evolusi fitur</button><button role="tab" id="evo-population-tab" aria-controls="evo-population" aria-selected="false" tabindex="-1" data-tab="evo-population">Populasi & label</button><button role="tab" id="evo-split-tab" aria-controls="evo-split" aria-selected="false" tabindex="-1" data-tab="evo-split">Split waktu</button></div>
+      <div class="tab-panel" role="tabpanel" id="evo-features" aria-labelledby="evo-features-tab">
+        <div class="feature-picker" aria-label="Contoh fitur"><button class="chip is-active" data-feature="airline" aria-pressed="true">Maskapai</button><button class="chip" data-feature="time" aria-pressed="false">Jadwal</button><button class="chip" data-feature="date" aria-pressed="false">Tanggal</button><button class="chip" data-feature="duration" aria-pressed="false">Durasi</button><button class="chip" data-feature="label" aria-pressed="false">Target</button></div>
+        <div class="evolution-flow" id="evolution-flow"></div>
+        <div class="feature-reason" id="feature-reason" aria-live="polite"></div>
+        <div class="feature-composition"><span>790 fitur X</span><div class="composition-bar" aria-hidden="true"><i style="flex:776;background:var(--navy)"></i><i style="flex:2;background:var(--teal)"></i><i style="flex:8;background:var(--orange)"></i><i style="flex:4;background:var(--muted)"></i></div><span>776 one-hot · 2 numerik · 8 sin/cos · 4 missing</span></div>
+        <p class="visual-note">Contoh nilai bersifat ilustratif. Prepared memiliki 24 kolom, termasuk label dan metadata. Encoder/scaler hanya fit pada train.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="evo-population" aria-labelledby="evo-population-tab" hidden>
+        <div class="population-flow"><div><span>RAW</span><strong>3.000.000</strong><p>Seluruh penerbangan</p></div><svg aria-hidden="true"><use href="#icon-arrow"/></svg><div><span>FILTER E1</span><strong>−79.140</strong><p>Cancelled dikeluarkan dari E1</p></div><svg aria-hidden="true"><use href="#icon-arrow"/></svg><div><span>ELIGIBLE</span><strong>2.920.860</strong><p>Non-cancelled, DEP_DELAY valid</p></div></div>
+        <div class="label-equation"><code>DEP_DELAY</code><svg aria-hidden="true"><use href="#icon-arrow"/></svg><div><span class="label-example">14 menit → <b class="blue-text">kelas 0</b></span><span class="label-example">15 menit → <b class="orange-text">kelas 1</b></span></div><svg aria-hidden="true"><use href="#icon-arrow"/></svg><code>y: DELAYED_15</code></div>
+        <div class="inline-explanations"><p><strong>CANCELLED = 0</strong> berarti tidak dibatalkan; penerbangan diverted tetap bisa masuk E1.</p><p><strong>Delay negatif dan ekstrem</strong> dipertahankan jika valid. Missing target tidak diisi nol.</p></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="evo-split" aria-labelledby="evo-split-tab" hidden>
+        <div class="time-split"><article><span>TRAIN</span><h3>2019–2021</h3><strong>1.795.773 baris</strong><p>Mempelajari koefisien dan preprocessing.</p></article><article><span>VALIDATION</span><h3>2022</h3><strong>669.412 baris</strong><p>Memilih threshold, memeriksa kalibrasi.</p></article><article><span>TEST</span><h3>Jan–Agu 2023</h3><strong>455.675 baris</strong><p>Evaluasi akhir dengan keputusan tetap.</p></article></div>
+        <div class="xy-pair"><div><b>X · fitur</b><code>.npz</code><span>Matriks sparse, 790 kolom</span></div><span class="pair-symbol">↔</span><div><b>y · target</b><code>.npy</code><span>Satu label 0/1 per baris X</span></div></div>
+        <p class="takeaway centered">Belajar dari masa lalu. Evaluasi pada periode berikutnya.</p>
+      </div>
+    </section>
+
+    <section class="slide" id="baseline" aria-labelledby="baseline-title" data-title="Majority baseline" hidden>
+      <div class="slide-heading"><h2 id="baseline-title">Tebak semua kelas 0.<br>Accuracy tetap 78,69%.</h2><p>Majority Baseline · most_frequent<br>Kelas dipilih hanya dari train.</p></div>
+      <div class="baseline-layout"><div><figure class="chart-block"><figcaption>Distribusi label pada train</figcaption><div id="train-balance-chart" class="balance-chart"></div></figure><div class="baseline-rule"><code>prediksi = 0</code><p>Tanpa maskapai, bandara, atau jadwal.<br>MB hanya membaca label train.</p></div><button class="text-button" id="reveal-missed" aria-pressed="false">Sorot delay yang terlewat <svg aria-hidden="true"><use href="#icon-arrow"/></svg></button></div><div><div class="matrix-heading"><strong>Confusion matrix</strong><span>VALIDATION 2022</span></div><div id="baseline-matrix" class="matrix"></div><div class="matrix-bottom"><strong>0%</strong><span>recall kelas terlambat<br><b>0 dari 142.683</b> terdeteksi</span></div></div></div>
+      <p class="visual-note">Accuracy mengikuti kelas yang dominan. Tujuan deteksi memerlukan precision, recall, F1, dan jumlah kesalahan.</p>
+    </section>
+
+    <section class="slide" id="lr" aria-labelledby="lr-title" data-title="LR default" hidden>
+      <div class="slide-heading"><h2 id="lr-title">Model belajar pola.<br>Threshold menentukan keputusan.</h2><p>LR default · lbfgs · L2 · C = 1<br>Train 2019–2021 → validation 2022</p></div>
+      <div class="lr-flow"><span><b>790</b> fitur</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg><span><b>w + b</b> dipelajari saat fit</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg><span><b>p</b> probabilitas</span><svg aria-hidden="true"><use href="#icon-arrow"/></svg><span class="flow-decision"><b>≥ 0,5?</b> kelas 0 / 1</span></div>
+      <div class="figure-layout"><figure class="chart-block"><figcaption>Probabilitas validation terkumpul di bawah 0,5</figcaption><div id="probability-chart" class="chart"></div></figure><div class="data-rail"><div class="lr-score-example"><span>Contoh probabilitas ilustratif</span><div class="sample-buttons"><button class="chip" data-probability="0.1" aria-pressed="false">0,10</button><button class="chip is-active" data-probability="0.2" aria-pressed="true">0,20</button><button class="chip" data-probability="0.4" aria-pressed="false">0,40</button></div><strong id="sample-probability">0,20 &lt; 0,50</strong><p>Keputusan: <b>kelas 0</b></p></div><dl class="fact-list"><div><dt>Accuracy validation</dt><dd>78,68%</dd></div><div><dt>Recall validation</dt><dd>0,0175%</dd></div><div><dt>Delay terdeteksi</dt><dd>25</dd></div></dl></div></div>
+      <p class="visual-note">Koefisien: bobot fitur. Intercept: konstanta skor. Formula LR: p = sigmoid(b + Σwᵢxᵢ). Tidak ada class weighting atau resampling.</p>
+    </section>
+
+    <section class="slide" id="threshold" aria-labelledby="threshold-title" data-title="Threshold & kalibrasi" hidden>
+      <div class="slide-heading"><h2 id="threshold-title">Atur batas keputusan.<br>Periksa kejujuran probabilitas.</h2><p>Model tetap. Probabilitas tetap.<br>Analisis hanya pada validation.</p></div>
+      <div class="tabs" role="tablist" aria-label="Analisis probabilitas"><button role="tab" id="threshold-tuning-tab" aria-controls="threshold-tuning" aria-selected="true" data-tab="threshold-tuning">Threshold</button><button role="tab" id="threshold-calibration-tab" aria-controls="threshold-calibration" aria-selected="false" tabindex="-1" data-tab="threshold-calibration">Pemeriksaan kalibrasi</button></div>
+      <div class="tab-panel" role="tabpanel" id="threshold-tuning" aria-labelledby="threshold-tuning-tab">
+        <div class="threshold-layout"><figure class="chart-block"><figcaption><span class="legend-key navy">Precision</span><span class="legend-key orange">Recall</span><span class="legend-key teal">F1</span></figcaption><div id="threshold-chart" class="chart"></div></figure><div class="threshold-controls"><div class="threshold-number"><label for="threshold-slider">Threshold probabilitas</label><output id="threshold-value">0,1622</output></div><input type="range" id="threshold-slider" min="0" max="40" step="1" value="6"><div class="range-ends"><span>0,10</span><span>0,50</span></div><div class="button-row"><button class="chip is-active" id="best-threshold">F1 tertinggi</button><button class="chip" id="default-threshold">Default 0,5</button></div><div class="threshold-metrics" id="threshold-metrics" aria-live="polite"></div></div></div>
+        <p class="visual-note">599.622 kandidat skor unik · F1 tertinggi dipilih sebelum test. Slider menampilkan titik perbandingan tersimpan, bukan training ulang.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="threshold-calibration" aria-labelledby="threshold-calibration-tab" hidden>
+        <div class="figure-layout"><figure class="chart-block"><figcaption><span>Reliability diagram</span><span class="compact-controls"><button class="chip is-active" data-calibration="uniform" aria-pressed="true">Rentang tetap</button><button class="chip" data-calibration="quantile" aria-pressed="false">Kuantil</button></span></figcaption><div id="calibration-chart" class="chart"></div><div id="calibration-detail" class="visual-note">Klik titik untuk melihat jumlah observasi.</div></figure><div class="data-rail"><h3>Risiko cenderung <br>diremehkan.</h3><dl class="fact-list"><div><dt>Rata-rata prediksi</dt><dd>16,01%</dd></div><div><dt>Delay aktual</dt><dd>21,31%</dd></div><div><dt>Brier score LR</dt><dd>0,16157</dd></div></dl><p class="visual-note">Brier lebih kecil lebih baik; mengukur kualitas probabilitas keseluruhan, bukan kalibrasi saja.</p><p class="takeaway">Pemeriksaan saja.<br>Belum memasang kalibrator.</p></div></div>
+      </div>
+    </section>
+
+    <section class="slide" id="test" aria-labelledby="test-title" data-title="Evaluasi test" hidden>
+      <div class="slide-heading"><h2 id="test-title">Keputusan dikunci.<br>Diuji pada tahun berikutnya.</h2><p>TEST · Januari–Agustus 2023<br>455.675 penerbangan · threshold tetap</p></div>
+      <div class="method-picker" aria-label="Metode pada test"><button class="chip" data-method="majority_baseline" aria-pressed="false">Majority Baseline</button><button class="chip" data-method="lr_threshold_0_5" aria-pressed="false">LR default 0,5</button><button class="chip is-active" data-method="lr_selected_threshold" aria-pressed="true">LR threshold 0,1622</button></div>
+      <div class="test-layout"><figure class="chart-block"><figcaption><span class="legend-key navy">Precision</span><span class="legend-key orange">Recall</span><span class="chart-tag">TEST</span></figcaption><div id="test-comparison-chart" class="chart"></div><span class="visual-note">Precision MB tidak terdefinisi karena tidak ada prediksi positif.</span></figure><div><div class="matrix-heading"><strong id="test-method-name">LR threshold validation</strong><span>AKTUAL × PREDIKSI</span></div><div class="matrix" id="test-matrix"></div></div></div>
+      <div class="test-metric-strip" id="test-metric-strip" aria-live="polite"></div>
+      <p class="visual-note" id="test-period-note">F1 validation 0,4092 → test 0,4298. Tidak ada retraining, fit kalibrator, atau tuning threshold pada test.</p>
+    </section>
+
+    <section class="slide" id="interpretation" aria-labelledby="interpretation-title" data-title="Interpretasi & penutup" hidden>
+      <div class="slide-heading"><h2 id="interpretation-title">Pahami polanya.<br>Kenali batasnya.</h2><p>Interpretasi koefisien LR.<br>Hubungan dengan prediksi, bukan sebab-akibat.</p></div>
+      <div class="tabs" role="tablist" aria-label="Interpretasi dan penutup"><button role="tab" id="interpret-features-tab" aria-controls="interpret-features" aria-selected="true" data-tab="interpret-features">Pola fitur</button><button role="tab" id="interpret-conclusion-tab" aria-controls="interpret-conclusion" aria-selected="false" tabindex="-1" data-tab="interpret-conclusion">Kesimpulan</button><button role="tab" id="interpret-future-tab" aria-controls="interpret-future" aria-selected="false" tabindex="-1" data-tab="interpret-future">Keterbatasan & lanjutan</button></div>
+      <div class="tab-panel" role="tabpanel" id="interpret-features" aria-labelledby="interpret-features-tab">
+        <div class="figure-layout"><figure class="chart-block"><figcaption><label for="interpret-feature">Pilih fitur</label><select id="interpret-feature"><option value="SCHEDULED_DEP_MINUTES">Jadwal keberangkatan</option><option value="MONTH">Bulan</option><option value="DAY_OF_WEEK">Hari dalam minggu</option><option value="SCHEDULED_ARR_MINUTES">Jadwal kedatangan</option><option value="AIRLINE_CODE">Maskapai</option><option value="ORIGIN">Bandara asal</option><option value="DEST">Bandara tujuan</option><option value="numeric">Durasi & jarak</option></select></figcaption><div id="interpretation-chart" class="chart"></div></figure><div class="data-rail" id="interpretation-detail"></div></div>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="interpret-conclusion" aria-labelledby="interpret-conclusion-tab" hidden>
+        <p class="closing-statement">Lebih banyak delay ditemukan.<br><em>Beban peringatan masih besar.</em></p><div class="closing-numbers"><div><strong>64,41<span>%</span></strong><p>Kasus terlambat terdeteksi</p></div><div><strong>32,25<span>%</span></strong><p>Peringatan yang benar</p></div><div><strong>140.673</strong><p>Peringatan keliru</p></div></div><p class="takeaway centered">Satu baseline yang terukur untuk penelitian selanjutnya.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="interpret-future" aria-labelledby="interpret-future-tab" hidden>
+        <div class="future-layout"><div><h3>Keterbatasan</h3><ul class="statement-list"><li><strong>Precision rendah</strong><span>Banyak peringatan keliru.</span></li><li><strong>Probabilitas meremehkan risiko</strong><span>Terlihat pada validation.</span></li><li><strong>Cakupan baseline</strong><span>Hanya LR, populasi non-cancelled; test Jan–Agu 2023.</span></li></ul></div><div><h3>Penelitian selanjutnya</h3><ul class="statement-list"><li><strong>Pembobotan kelas & model pembanding</strong><span>Balanced LR, Random Forest, XGBoost, MLP.</span></li><li><strong>Kalibrasi dengan pemisahan waktu</strong><span>Data fit dan evaluasi kalibrator terpisah.</span></li><li><strong>Analisis kesalahan & fitur historis</strong><span>Per bulan, maskapai, bandara; jaga ketersediaan fitur.</span></li></ul></div></div><p class="visual-note">Test sudah dibuka. Tuning lanjutan memerlukan rancangan evaluasi yang menjaga pemisahan data.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="navigation">
+    <button class="icon-button prev-button" id="previous-slide" aria-label="Section sebelumnya" disabled><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+    <nav class="section-nav" aria-label="Section presentasi"><button data-slide="0" aria-current="step"><span>01</span>Intro</button><button data-slide="1"><span>02</span>Raw EDA</button><button data-slide="2"><span>03</span>Evolusi data</button><button data-slide="3"><span>04</span>Baseline</button><button data-slide="4"><span>05</span>LR default</button><button data-slide="5"><span>06</span>Threshold</button><button data-slide="6"><span>07</span>Test</button><button data-slide="7"><span>08</span>Interpretasi</button></nav>
+    <div class="slide-position"><span id="slide-position">01</span><span>/ 08</span></div>
+    <button class="icon-button next-button" id="next-slide" aria-label="Section berikutnya"><svg aria-hidden="true"><use href="#icon-arrow"/></svg></button>
+  </footer>
+  <div class="progress-track" aria-hidden="true"><div id="slide-progress"></div></div>
+  <div class="sr-only" id="slide-announcement" aria-live="polite" aria-atomic="true"></div>
+  <div class="chart-tooltip" id="chart-tooltip" role="tooltip" hidden></div>
+  <div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>

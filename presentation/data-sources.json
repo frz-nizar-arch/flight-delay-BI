@@ -1,0 +1,39 @@
+{
+  "snapshot_created_utc": "2027-01-01T07:55:06.385723+00:00",
+  "purpose": "Offline classroom presentation; existing artifacts only, no model or experiment rerun.",
+  "data_js_sha256": "34d787854376c2d086ed7f99fad5ae55d2c432b763ceefeec547cba152fb8aba",
+  "sources": [
+    {
+      "path": "dataset_audit_results.json",
+      "sha256": "829436edbd3d3a51776aa326ac4c594e0de51b95b5a3ec07b060f43dc88b9a27"
+    },
+    {
+      "path": "classification/outputs/preprocessing_summary.json",
+      "sha256": "1015e83f7839da3161cfe4828702527ea469b59efbfb419d953b64fdd2adf034"
+    },
+    {
+      "path": "classification/modelling/output/#2-LR-train/logistic-regression-results.json",
+      "sha256": "8ba258034e5b33b19caf26d3131c3f5923569eb23869058a4d68ddb2af3a7721"
+    },
+    {
+      "path": "classification/modelling/output/#3-LR-threshold/threshold-results.json",
+      "sha256": "56b5035826dddef664977cfae0d88a331e8482cf665cc92f9599e25dbaee156d"
+    },
+    {
+      "path": "classification/modelling/output/#3-LR-threshold/threshold-metrics.csv",
+      "sha256": "0e04814ed9e17dc5954681db9f2a77566649936739ddb716fdd2c877dcb857f9"
+    },
+    {
+      "path": "classification/modelling/output/#4-LR-calibration/calibration-results.json",
+      "sha256": "45cdc44dca732633fe103c2dc73971b758dc5dd53888cad285d8d58f96ad894e"
+    },
+    {
+      "path": "classification/modelling/output/#5-LR-test/test-results.json",
+      "sha256": "750311548ddd9d91fc13078448c69524c08bcaf0e2ac3ba681df3a9d925ea989"
+    },
+    {
+      "path": "classification/modelling/output/#6-LR-interpretation/interpretation-results.json",
+      "sha256": "05c50c2a9fdd6bf621481793da861438d6736472d9b97b3a63fb1c584ece164c"
+    }
+  ]
+}

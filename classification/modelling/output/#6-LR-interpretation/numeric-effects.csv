@@ -1,0 +1,3 @@
+﻿source_feature,coefficient_per_scaled_unit,odds_ratio_per_scaled_unit,original_units_per_scaled_unit,unit,train_imputation_median,train_scaler_mean,constant_on_train
+CRS_ELAPSED_TIME,0.5870019882557718,1.798588136037357,70.95881820105598,menit,125.0,141.36564532376866,False
+DISTANCE,-0.5366400331542435,0.5847095603010317,582.6894191351927,mil,648.0,802.4031222209043,False

@@ -1,0 +1,385 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2027-01-01T07:58:26.362418+00:00",
+  "title": "Design System: Flight Delay Classroom Briefing",
+  "extensions": {
+    "colorMeta": {
+      "navy": {
+        "role": "primary",
+        "displayName": "Research Navy",
+        "tonalRamp": [
+          "oklch(15% 0.0247 248.5)",
+          "oklch(27% 0.0409 248.5)",
+          "oklch(39% 0.0513 248.5)",
+          "oklch(51% 0.0545 248.5)",
+          "oklch(63% 0.0500 248.5)",
+          "oklch(75% 0.0385 248.5)",
+          "oklch(87% 0.0216 248.5)",
+          "oklch(95% 0.0085 248.5)"
+        ]
+      },
+      "blue": {
+        "role": "secondary",
+        "displayName": "Evidence Blue",
+        "tonalRamp": [
+          "oklch(15% 0.0422 246.7)",
+          "oklch(27% 0.0696 246.7)",
+          "oklch(39% 0.0874 246.7)",
+          "oklch(51% 0.0928 246.7)",
+          "oklch(63% 0.0852 246.7)",
+          "oklch(75% 0.0657 246.7)",
+          "oklch(87% 0.0369 246.7)",
+          "oklch(95% 0.0145 246.7)"
+        ]
+      },
+      "orange": {
+        "role": "primary",
+        "displayName": "Delay Orange",
+        "tonalRamp": [
+          "oklch(15% 0.0681 43.7)",
+          "oklch(27% 0.1125 43.7)",
+          "oklch(39% 0.1411 43.7)",
+          "oklch(51% 0.1499 43.7)",
+          "oklch(63% 0.1377 43.7)",
+          "oklch(75% 0.1061 43.7)",
+          "oklch(87% 0.0596 43.7)",
+          "oklch(95% 0.0235 43.7)"
+        ]
+      },
+      "orange-bright": {
+        "role": "primary",
+        "displayName": "Signal Orange",
+        "tonalRamp": [
+          "oklch(15% 0.0681 49.2)",
+          "oklch(27% 0.1125 49.2)",
+          "oklch(39% 0.1411 49.2)",
+          "oklch(51% 0.1499 49.2)",
+          "oklch(63% 0.1377 49.2)",
+          "oklch(75% 0.1061 49.2)",
+          "oklch(87% 0.0596 49.2)",
+          "oklch(95% 0.0235 49.2)"
+        ]
+      },
+      "orange-light": {
+        "role": "neutral",
+        "displayName": "Orange Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0103 61.2)",
+          "oklch(27% 0.0171 61.2)",
+          "oklch(39% 0.0214 61.2)",
+          "oklch(51% 0.0228 61.2)",
+          "oklch(63% 0.0209 61.2)",
+          "oklch(75% 0.0161 61.2)",
+          "oklch(87% 0.0091 61.2)",
+          "oklch(95% 0.0036 61.2)"
+        ]
+      },
+      "teal": {
+        "role": "secondary",
+        "displayName": "Calibration Teal",
+        "tonalRamp": [
+          "oklch(15% 0.0354 185.7)",
+          "oklch(27% 0.0584 185.7)",
+          "oklch(39% 0.0733 185.7)",
+          "oklch(51% 0.0778 185.7)",
+          "oklch(63% 0.0715 185.7)",
+          "oklch(75% 0.0551 185.7)",
+          "oklch(87% 0.0309 185.7)",
+          "oklch(95% 0.0122 185.7)"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "tonalRamp": [
+          "oklch(15% 0.0016 247.9)",
+          "oklch(27% 0.0026 247.9)",
+          "oklch(39% 0.0032 247.9)",
+          "oklch(51% 0.0034 247.9)",
+          "oklch(63% 0.0031 247.9)",
+          "oklch(75% 0.0024 247.9)",
+          "oklch(87% 0.0014 247.9)",
+          "oklch(95% 0.0005 247.9)"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "oklch(15% 0.0000 0.0)",
+          "oklch(27% 0.0000 0.0)",
+          "oklch(39% 0.0000 0.0)",
+          "oklch(51% 0.0000 0.0)",
+          "oklch(63% 0.0000 0.0)",
+          "oklch(75% 0.0000 0.0)",
+          "oklch(87% 0.0000 0.0)",
+          "oklch(95% 0.0000 0.0)"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Rule",
+        "tonalRamp": [
+          "oklch(15% 0.0062 241.0)",
+          "oklch(27% 0.0102 241.0)",
+          "oklch(39% 0.0128 241.0)",
+          "oklch(51% 0.0136 241.0)",
+          "oklch(63% 0.0125 241.0)",
+          "oklch(75% 0.0096 241.0)",
+          "oklch(87% 0.0054 241.0)",
+          "oklch(95% 0.0021 241.0)"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Muted Ink",
+        "tonalRamp": [
+          "oklch(15% 0.0154 243.9)",
+          "oklch(27% 0.0255 243.9)",
+          "oklch(39% 0.0320 243.9)",
+          "oklch(51% 0.0340 243.9)",
+          "oklch(63% 0.0312 243.9)",
+          "oklch(75% 0.0240 243.9)",
+          "oklch(87% 0.0135 243.9)",
+          "oklch(95% 0.0053 243.9)"
+        ]
+      },
+      "blue-light": {
+        "role": "neutral",
+        "displayName": "Blue Wash",
+        "tonalRamp": [
+          "oklch(15% 0.0058 244.3)",
+          "oklch(27% 0.0096 244.3)",
+          "oklch(39% 0.0120 244.3)",
+          "oklch(51% 0.0127 244.3)",
+          "oklch(63% 0.0117 244.3)",
+          "oklch(75% 0.0090 244.3)",
+          "oklch(87% 0.0051 244.3)",
+          "oklch(95% 0.0020 244.3)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening title with responsive overrides."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headlines; shorter projector and test variants exist."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Explanatory subheads."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Main prose with 16px responsive base."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Compact chip labels."
+      },
+      "metric": {
+        "displayName": "Metric",
+        "purpose": "Large totals and departure-time readouts."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shortcut-popover",
+        "value": "0 12px 40px #142e4626",
+        "purpose": "Floating keyboard-help panel."
+      },
+      {
+        "name": "chart-tooltip",
+        "value": "0 6px 24px #142e4620",
+        "purpose": "Floating data explanation."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Intro reveal and progress change."
+      },
+      {
+        "name": "intro-enter",
+        "value": "0.55s",
+        "purpose": "Only intro: opacity .35 to 1; translateY(9px) to 0."
+      },
+      {
+        "name": "panel-enter",
+        "value": "0.25s",
+        "purpose": "Local-panel opacity .5 to 1."
+      },
+      {
+        "name": "control-state",
+        "value": "0.18s",
+        "purpose": "Button/select background-color and color."
+      },
+      {
+        "name": "matrix-state",
+        "value": "0.3s",
+        "purpose": "Matrix background changes."
+      },
+      {
+        "name": "progress",
+        "value": "0.4s",
+        "purpose": "Section-progress width."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "Disable animations and transitions; scroll-behavior:auto."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact-desktop",
+        "value": "1100px"
+      },
+      {
+        "name": "tablet",
+        "value": "800px"
+      },
+      {
+        "name": "phone",
+        "value": "580px"
+      },
+      {
+        "name": "desktop-figure",
+        "value": "1000px"
+      },
+      {
+        "name": "short-projector-height",
+        "value": "760px"
+      },
+      {
+        "name": "roomy-projector-width",
+        "value": "1200px"
+      },
+      {
+        "name": "roomy-projector-height",
+        "value": "850px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Icon Button",
+      "kind": "button",
+      "refersTo": "icon-button",
+      "description": "Circular previous/next and utility control.",
+      "html": "<button class=\"ds-icon\" aria-label=\"Next section\"><svg viewBox=\"0 0 24 24\" width=\"21\" height=\"21\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" aria-hidden=\"true\"><path d=\"M4 12h15M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-icon{width:38px;height:38px;padding:8px;border:1px solid var(--line,#d8e1e8);border-radius:50%;background:transparent;color:var(--navy,#142e46);display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background-color .18s,color .18s}.ds-icon:hover:not(:disabled){background:var(--blue-light,#e8f0f7)}.ds-icon:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}.ds-icon:disabled{opacity:.3;cursor:default}@media(prefers-reduced-motion:reduce){.ds-icon{transition:none}}"
+    },
+    {
+      "name": "Chip",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Compact feature, method, or sample selector.",
+      "html": "<button class=\"ds-chip\" aria-pressed=\"false\">Maskapai</button>",
+      "css": ".ds-chip{font-family:var(--body,Barlow,sans-serif);border:1px solid var(--line,#d8e1e8);background:transparent;color:var(--navy,#142e46);border-radius:7px;padding:7px 13px;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color .18s,color .18s}.ds-chip:hover{background:var(--blue-light,#e8f0f7)}.ds-chip:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-chip{transition:none}}"
+    },
+    {
+      "name": "Selected Chip",
+      "kind": "chip",
+      "refersTo": "chip-selected",
+      "description": "Pressed selector with visible and semantic selection.",
+      "html": "<button class=\"ds-chip-selected\" aria-pressed=\"true\">LR terpilih</button>",
+      "css": ".ds-chip-selected{font-family:var(--body,Barlow,sans-serif);border:1px solid var(--navy,#142e46);background:var(--navy,#142e46);color:var(--white,#fff);border-radius:7px;padding:7px 13px;font-size:13px;font-weight:500;line-height:1.3;cursor:pointer;transition:background-color .18s,color .18s}.ds-chip-selected:hover{background:var(--blue,#285e8b)}.ds-chip-selected:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-chip-selected{transition:none}}"
+    },
+    {
+      "name": "Feature Select",
+      "kind": "input",
+      "refersTo": "select",
+      "description": "Native select used beside an interpretation chart.",
+      "html": "<label class=\"ds-select-label\">Fitur <select class=\"ds-select\"><option>Jadwal keberangkatan</option><option>Durasi</option></select></label>",
+      "css": ".ds-select-label{font-family:var(--body,Barlow,sans-serif);font-size:13px;color:var(--muted,#5b6e7e)}.ds-select{font-family:var(--body,Barlow,sans-serif);border:1px solid var(--line,#d8e1e8);border-radius:6px;color:var(--navy,#142e46);background:var(--white,#fff);padding:6px 28px 6px 9px;max-width:100%;font-size:13px;cursor:pointer;transition:background-color .18s,color .18s}.ds-select:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-select{transition:none}}"
+    },
+    {
+      "name": "Section Navigation",
+      "kind": "nav",
+      "refersTo": "navigation-step",
+      "description": "Numbered dock items with a current step.",
+      "html": "<nav class=\"ds-nav\" aria-label=\"Sections\"><button aria-current=\"step\"><span>01</span>Intro</button><button><span>02</span>Raw EDA</button><button><span>03</span>Evolusi data</button></nav>",
+      "css": ".ds-nav{display:flex;gap:5px;overflow-x:auto;background:var(--paper,#f7f9fb)}.ds-nav button{font-family:var(--body,Barlow,sans-serif);border:0;background:transparent;color:var(--navy,#142e46);font-size:12px;padding:8px 11px;border-radius:8px;text-align:left;line-height:1.3;white-space:nowrap;cursor:pointer;transition:background-color .18s,color .18s}.ds-nav button span{display:block;font-size:11px;color:var(--muted,#5b6e7e);margin-bottom:3px}.ds-nav button[aria-current=step]{background:var(--navy,#142e46);color:var(--white,#fff)}.ds-nav button[aria-current=step] span{color:#b8ccd9}.ds-nav button:hover{background:var(--blue-light,#e8f0f7)}.ds-nav button[aria-current=step]:hover{background:var(--blue,#285e8b)}.ds-nav button:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}@media(prefers-reduced-motion:reduce){.ds-nav button{transition:none}}"
+    },
+    {
+      "name": "Local Tabs",
+      "kind": "nav",
+      "description": "Flat local navigation with an orange selected underline; no pill treatment.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\" aria-label=\"Dataset\"><button role=\"tab\" aria-selected=\"true\">Cakupan</button><button role=\"tab\" aria-selected=\"false\" tabindex=\"-1\">Kualitas data</button></div>",
+      "css": ".ds-tabs{display:flex;gap:25px;border-bottom:1px solid var(--line,#d8e1e8);min-height:41px;align-items:stretch;overflow-x:auto}.ds-tabs button{font-family:var(--body,Barlow,sans-serif);font-size:15px;font-weight:500;padding:0 0 12px;border:0;background:transparent;border-radius:0;color:var(--muted,#5b6e7e);position:relative;cursor:pointer}.ds-tabs button[aria-selected=true]{color:var(--navy,#142e46);font-weight:600}.ds-tabs button[aria-selected=true]:after{content:\"\";position:absolute;bottom:-1px;height:3px;background:var(--orange,#b84d13);left:0;right:0}.ds-tabs button:hover{color:var(--orange,#b84d13)}.ds-tabs button:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}"
+    },
+    {
+      "name": "Evolution Card",
+      "kind": "card",
+      "refersTo": "evolution-card",
+      "description": "Flat explanatory data-transformation step.",
+      "html": "<article class=\"ds-evolution\"><div class=\"ds-stage\">Prepared</div><code>AIRLINE_CODE</code><strong>AA</strong><p>Contoh nilai ilustratif</p></article>",
+      "css": ".ds-evolution{font-family:var(--body,Barlow,sans-serif);padding:22px 21px 20px;background:var(--white,#fff);border:1px solid var(--line,#d8e1e8);border-radius:14px;min-height:205px;display:flex;flex-direction:column;gap:12px;color:var(--navy,#142e46)}.ds-stage{font-size:11px;color:var(--muted,#5b6e7e);font-weight:600}.ds-evolution code{font:13px Consolas,monospace;overflow-wrap:anywhere;color:var(--blue,#285e8b)}.ds-evolution strong{font:500 40px/1.1 var(--display,\"Barlow Condensed\",sans-serif)}.ds-evolution p{margin:0;font-size:13px;color:var(--muted,#5b6e7e);margin-top:auto}"
+    },
+    {
+      "name": "Confusion Matrix Cell",
+      "kind": "custom",
+      "refersTo": "matrix-cell-highlight",
+      "description": "Count with an explicit outcome label.",
+      "html": "<div class=\"ds-matrix\"><strong>87.906</strong><span>True positive</span></div>",
+      "css": ".ds-matrix{font-family:var(--body,Barlow,sans-serif);background:var(--orange-light,#fff0e4);color:var(--orange,#b84d13);border-radius:10px;min-height:95px;display:flex;justify-content:center;align-items:center;flex-direction:column;padding:10px;transition:background .3s;font-variant-numeric:tabular-nums}.ds-matrix strong{font:500 36px/1.1 var(--display,\"Barlow Condensed\",sans-serif)}.ds-matrix span{font-size:12px;margin-top:4px}@media(prefers-reduced-motion:reduce){.ds-matrix{transition:none}}"
+    },
+    {
+      "name": "Labeled Range",
+      "kind": "input",
+      "description": "Native illustrative departure control; the live presentation links it to its chart and output.",
+      "html": "<label class=\"ds-range-label\" for=\"ds-delay\">Geser waktu keberangkatan <output>+20 menit</output></label><input class=\"ds-range\" id=\"ds-delay\" type=\"range\" min=\"-10\" max=\"40\" value=\"20\" aria-valuetext=\"20 menit dari jadwal, kelas 1\">",
+      "css": ".ds-range-label{font-family:var(--body,Barlow,sans-serif);display:flex;justify-content:space-between;align-items:center;font-size:14px;color:var(--navy,#142e46);gap:20px}.ds-range-label output{font-weight:600;color:var(--orange,#b84d13)}.ds-range{accent-color:var(--orange-bright,#e77832);width:100%;height:30px;cursor:ew-resize;background:transparent;margin:8px 0}.ds-range::-webkit-slider-runnable-track{height:5px;border-radius:5px;background:var(--line,#d8e1e8)}.ds-range:focus-visible{outline:3px solid var(--orange,#b84d13);outline-offset:5px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Flight Research Briefing",
+    "overview": "This system records the shipped classroom presentation in `presentation/`. Its light ground, condensed headlines, precise numbers, and navy/orange diagrams make a research sequence readable while a presenter speaks. Local fonts and self-contained SVG graphics support offline use.\n\nThe approved timetable character appears in tabular numerals, departure-time markers, thin chart rules, and compact navigation. Large explanatory figures carry each message; short captions supply the population, units, and caveats. This document governs the presentation and related presentation revisions. It does not establish the identity of a future BI dashboard. Presenter notes remain in `PRESENTER-NOTES.md`.",
+    "keyCharacteristics": [
+      "Light paper, dark navy text, restrained blue and orange data roles.",
+      "Condensed display lettering paired with clear proportional body text.",
+      "Flat figures, fine dividers, and softly rounded controls.",
+      "Visible selection, keyboard focus, and responsive chart layouts.",
+      "Local assets, reduced-motion support, and a printable handout."
+    ],
+    "rules": [
+      {
+        "name": "The State Pair Rule",
+        "body": "Pair a color change with an explicit class, value, label, or selected-state attribute. The departure example states class 0 or 1; controls expose their state independently of hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numerical Discipline Rule",
+        "body": "Keep tabular numerals on body and SVG text. Preserve Indonesian numeric formatting, visible units, and an explicit label beside significant values.",
+        "section": "typography"
+      },
+      {
+        "name": "The Screen Label Rule",
+        "body": "Visible SVG labels have a minimum rendered size of 12 screen pixels. Determine their effective scale from the screen transformation matrix after mounting and after local fonts load; enlarge undersized labels rather than relying on viewBox font units alone. Reposition untransformed labels using measured bounds and viewBox insets of 3 horizontal units and 2 vertical units.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Figure Rule",
+        "body": "Keep persistent analytical surfaces flat. Retain overlay shadows for floating help and data explanations.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** use the local Barlow fonts, tabular numerals, and descriptive data labels.",
+      "**Do** keep a visible selected state and orange keyboard focus across controls and chart marks.",
+      "**Do** preserve the narrow-screen stacking, scrolling navigation, reduced-motion treatment, and print handout.",
+      "**Do** show chart units, populations, and the distinction between illustration, validation, and test."
+    ],
+    "donts": [
+      "**Don't** use color as the only carrier of class or selection.",
+      "**Don't** add card shadows to the flat analytical figures.",
+      "**Don't** require a CDN, live model, or backend to render this presentation.",
+      "**Don't** extend this presentation's visual contract to the future BI dashboard without a separate design decision."
+    ]
+  }
+}

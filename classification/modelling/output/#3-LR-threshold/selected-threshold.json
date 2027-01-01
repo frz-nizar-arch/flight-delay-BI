@@ -1,0 +1,24 @@
+{
+  "model": "LogisticRegression",
+  "selection_split": "validation",
+  "criterion": "maximum_f1_class_1",
+  "tie_break": "highest_threshold",
+  "candidate_scope": "all_unique_validation_probabilities",
+  "threshold": 0.16221063848697995,
+  "decision_rule": "probability_class_1 >= threshold",
+  "positive_class": 1,
+  "target": "DELAYED_15",
+  "test_used": false,
+  "model_refitted": false,
+  "preprocessing_refitted": false,
+  "inputs": {
+    "predictions": {
+      "name": "logistic-regression-validation-predictions.npz",
+      "sha256": "34a73c979b01d0962d280b091ad9d13aea4710d487f9a32c973c4cb2205598d4"
+    },
+    "training_metadata": {
+      "name": "logistic-regression-results.json",
+      "sha256": "8ba258034e5b33b19caf26d3131c3f5923569eb23869058a4d68ddb2af3a7721"
+    }
+  }
+}
